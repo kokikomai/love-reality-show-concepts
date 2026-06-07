@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>世界の恋愛リアリティショー 企画コンセプト図解</title>
+<style>
+  :root{
+    --c1:#7c3aed; --c2:#e11d48; --c3:#ea580c; --c4:#2563eb; --c5:#059669;
+    --c6:#0891b2; --c7:#d97706; --c8:#db2777; --c9:#4f46e5;
+    --ink:#1e293b; --sub:#64748b; --line:#e2e8f0; --bg:#f1f5f9; --card:#ffffff;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif;
+    background:var(--bg); color:var(--ink); line-height:1.7;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:1180px;margin:0 auto;padding:0 20px 80px}
+  /* ヘッダー */
+  header{
+    background:linear-gradient(135deg,#0f172a 0%,#4c1d95 55%,#9d174d 100%);
+    color:#fff;padding:54px 28px 46px;text-align:center;margin-bottom:14px;
+  }
+  header h1{font-size:30px;font-weight:800;letter-spacing:.04em;line-height:1.4}
+  header p{margin-top:14px;font-size:15px;color:#e2e8f0;font-weight:400}
+  header .tag{
+    display:inline-block;margin-top:18px;padding:6px 16px;border-radius:999px;
+    background:rgba(255,255,255,.14);font-size:13px;letter-spacing:.05em;
+  }
+  /* セクション共通 */
+  section{
+    background:var(--card);border-radius:18px;padding:34px 30px;margin-top:26px;
+    box-shadow:0 1px 3px rgba(15,23,42,.06),0 8px 24px rgba(15,23,42,.05);
+  }
+  .sec-head{display:flex;align-items:center;gap:12px;margin-bottom:8px}
+  .sec-no{
+    flex:none;width:38px;height:38px;border-radius:11px;display:grid;place-items:center;
+    color:#fff;font-weight:800;font-size:17px;background:var(--ink);
+  }
+  .sec-head h2{font-size:22px;font-weight:800}
+  .sec-lead{color:var(--sub);font-size:14px;margin:4px 0 24px 50px}
+  @media(max-width:600px){.sec-lead{margin-left:0}}
+
+  /* 9つの型カード */
+  .grid9{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  @media(max-width:880px){.grid9{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:560px){.grid9{grid-template-columns:1fr}}
+  .tcard{
+    border:1px solid var(--line);border-radius:14px;padding:18px 18px 16px;
+    border-top:5px solid var(--cc);background:#fff;position:relative;overflow:hidden;
+    transition:transform .15s ease, box-shadow .15s ease;
+  }
+  .tcard:hover{transform:translateY(-3px);box-shadow:0 10px 26px rgba(15,23,42,.10)}
+  .tcard .num{
+    position:absolute;right:12px;top:8px;font-size:46px;font-weight:800;
+    color:var(--cc);opacity:.12;line-height:1}
+  .tcard h3{font-size:16px;font-weight:800;color:var(--cc);margin-bottom:2px}
+  .tcard .desc{font-size:13px;color:var(--ink);margin:8px 0 12px;min-height:38px}
+  .tcard .ex{font-size:12px;color:var(--sub);border-top:1px dashed var(--line);padding-top:9px}
+  .tcard .ex b{color:var(--ink);font-weight:700}
+
+  /* 「隠す」ズーム */
+  .hide4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:6px}
+  @media(max-width:760px){.hide4{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:420px){.hide4{grid-template-columns:1fr}}
+  .hcell{
+    background:linear-gradient(160deg,#faf5ff,#fff);border:1px solid #ede9fe;
+    border-radius:14px;padding:18px 16px;text-align:center}
+  .hcell .ico{font-size:34px;line-height:1}
+  .hcell .lab{font-weight:800;color:var(--c1);margin:8px 0 6px;font-size:15px}
+  .hcell .sh{font-size:12px;color:var(--sub)}
+  .hcell .pg{margin-top:9px;font-size:12.5px;font-weight:700;color:var(--ink)}
+
+  /* ポジショニングマップ */
+  .map-wrap{width:100%;overflow-x:auto}
+  svg.map{width:100%;height:auto;min-width:640px;display:block}
+  .legend{display:flex;flex-wrap:wrap;gap:10px 18px;margin-top:16px;font-size:12.5px;color:var(--sub)}
+  .legend span{display:inline-flex;align-items:center;gap:6px}
+  .legend i{width:11px;height:11px;border-radius:3px;display:inline-block}
+
+  /* 年表 */
+  .timeline{position:relative;margin-top:10px;padding-left:8px}
+  .titem{display:grid;grid-template-columns:74px 1fr;gap:0;align-items:stretch}
+  .tyear{
+    font-weight:800;color:#fff;font-size:13px;text-align:center;
+    background:var(--ink);align-self:start;padding:5px 0;border-radius:8px;margin-top:6px}
+  .tbody{border-left:3px solid var(--line);margin-left:14px;padding:6px 0 20px 22px;position:relative}
+  .tbody::before{content:"";position:absolute;left:-9px;top:11px;width:15px;height:15px;
+    border-radius:50%;background:#fff;border:3px solid var(--c9)}
+  .tbody b{font-size:15px}
+  .tbody .flag{font-size:13px;color:var(--sub)}
+  .tbody .note{display:block;font-size:12.5px;color:var(--sub);margin-top:2px}
+  .era{font-size:12px;font-weight:700;color:var(--c8);letter-spacing:.04em;margin:2px 0 8px 96px}
+
+  /* 国別 */
+  .countries{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  @media(max-width:880px){.countries{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:520px){.countries{grid-template-columns:1fr}}
+  .cc{border:1px solid var(--line);border-radius:14px;padding:16px 16px 14px;background:#fff}
+  .cc .ch{display:flex;align-items:center;gap:8px;font-weight:800;font-size:15px;margin-bottom:10px}
+  .cc .ch .fl{font-size:22px}
+  .cc ul{list-style:none;font-size:13px}
+  .cc li{padding:5px 0;border-top:1px solid #f1f5f9;display:flex;gap:7px}
+  .cc li:first-child{border-top:none}
+  .cc li b{font-weight:700;white-space:nowrap}
+  .cc li span{color:var(--sub);font-size:12px}
+  .chk{color:#059669;font-weight:800}
+
+  /* 方程式 */
+  .eq{display:flex;align-items:stretch;justify-content:center;gap:14px;flex-wrap:wrap;margin-top:8px}
+  .eqbox{flex:1;min-width:210px;border-radius:16px;padding:20px 18px;color:#fff;text-align:center}
+  .eqbox h4{font-size:17px;font-weight:800;margin-bottom:6px}
+  .eqbox p{font-size:12.5px;opacity:.95}
+  .eqop{display:grid;place-items:center;font-size:30px;font-weight:800;color:var(--sub)}
+  @media(max-width:760px){.eqop{padding:4px 0}}
+
+  footer{text-align:center;color:var(--sub);font-size:12.5px;margin-top:34px;line-height:1.9}
+  .pill{display:inline-block;background:#ecfdf5;color:#059669;border:1px solid #a7f3d0;
+    border-radius:999px;padding:2px 10px;font-size:11.5px;font-weight:700;margin:0 3px}
+  @media print{
+    body{background:#fff}
+    section{box-shadow:none;border:1px solid var(--line);break-inside:avoid}
+    .tcard:hover{transform:none}
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>世界の恋愛リアリティショー<br>企画コンセプト 図解</h1>
+  <p>年代・国を問わずヒットした番組を「受けた仕掛けの型」で分解した、企画立案のための1枚マップ</p>
+  <div class="tag">◎ = 複数ソースで裏取り済み ／ 無印 = 広く知られた定番フォーマット</div>
+</header>
+
+<div class="wrap">
+
+  <!-- 1. 9つの型 -->
+  <section>
+    <div class="sec-head"><div class="sec-no">1</div><h2>ヒットを生んだ「仕掛けの型」9パターン</h2></div>
+    <p class="sec-lead">世界中のヒット作を分解すると、ウケた仕掛けは大きく9種類に整理できます。企画の出発点はここから選ぶのが王道です。</p>
+    <div class="grid9">
+      <div class="tcard" style="--cc:var(--c1)"><div class="num">1</div>
+        <h3>① 相手の“何か”を隠す</h3>
+        <div class="desc">情報を制限し、中身だけで惹かれ合わせる。最強の差別化軸。</div>
+        <div class="ex"><b>Love Is Blind</b>（顔）<b>Single's Inferno</b>（肩書き）<b>Offline Love</b>（スマホ）</div>
+      </div>
+      <div class="tcard" style="--cc:var(--c2)"><div class="num">2</div>
+        <h3>② 忠誠心を試す</h3>
+        <div class="desc">安定したカップルをわざと引き裂き、心変わりするか見る。</div>
+        <div class="ex"><b>Love Island</b>（Casa Amor＝刺客投入）<b>Temptation Island</b></div>
+      </div>
+      <div class="tcard" style="--cc:var(--c3)"><div class="num">3</div>
+        <h3>③ 禁止と報酬</h3>
+        <div class="desc">ルールで縛り、守れば賞金・破れば減額のゲーム設計。</div>
+        <div class="ex"><b>Too Hot to Handle</b>（接触禁止／キス1回で罰金）</div>
+      </div>
+      <div class="tcard" style="--cc:var(--c4)"><div class="num">4</div>
+        <h3>④ アルゴリズム×推理</h3>
+        <div class="desc">機械や専門家が決めた“正解の相手”を当てさせる。</div>
+        <div class="ex"><b>Are You the One?</b>（運命のペアを推理）<b>結婚相手は他人(MAFS)</b></div>
+      </div>
+      <div class="tcard" style="--cc:var(--c5)"><div class="num">5</div>
+        <h3>⑤ 観察 vs 競争</h3>
+        <div class="desc">脱落の有無で番組のトーンが決まる軸。</div>
+        <div class="ex">観察型=<b>テラスハウス・あいのり</b>／競争型=<b>Bachelor・Love Island</b></div>
+      </div>
+      <div class="tcard" style="--cc:var(--c6)"><div class="num">6</div>
+        <h3>⑥ スタジオ実況・パネル</h3>
+        <div class="desc">第三者が一緒に見て解説し、視聴者の気持ちを代弁する。</div>
+        <div class="ex"><b>テラスハウス</b>のコメンテーター／<b>Heart Signal</b>の推理</div>
+      </div>
+      <div class="tcard" style="--cc:var(--c7)"><div class="num">7</div>
+        <h3>⑦ 特殊な舞台・社会的文脈</h3>
+        <div class="desc">設定や背景そのもので差別化する。</div>
+        <div class="ex">海外を旅(<b>あいのり</b>)／戦時下(<b>ウクライナBachelor</b>)／無人島</div>
+      </div>
+      <div class="tcard" style="--cc:var(--c8)"><div class="num">8</div>
+        <h3>⑧ 裏切り者・秘密が紛れる</h3>
+        <div class="desc">嘘や隠れた役割を仕込み、疑心暗鬼のゲーム性を出す。</div>
+        <div class="ex"><b>オオカミくん</b>（偽の恋）<b>REA(L)OVE</b>（暗い秘密の暴露）</div>
+      </div>
+      <div class="tcard" style="--cc:var(--c9)"><div class="num">9</div>
+        <h3>⑨ 属性限定・多様性</h3>
+        <div class="desc">対象をあえて絞り、共感とニッチ需要を取りにいく。</div>
+        <div class="ex">バツイチ／LGBTQ+(<b>Prince Charming</b>)／自閉スペクトラム(<b>Love on the Spectrum</b>)</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. 隠すズーム -->
+  <section>
+    <div class="sec-head"><div class="sec-no" style="background:var(--c1)">2</div><h2>最強の軸「① 隠す」の中身</h2></div>
+    <p class="sec-lead">“何を隠すか”を変えるだけで、まったく別の番組が生まれます。まだ誰も隠していないものを探すのが新企画のヒント。</p>
+    <div class="hide4">
+      <div class="hcell"><div class="ico">🙈</div><div class="lab">容姿</div>
+        <div class="sh">声だけで惚れる</div><div class="pg">Love Is Blind / Sexy Beasts</div></div>
+      <div class="hcell"><div class="ico">🎭</div><div class="lab">肩書き</div>
+        <div class="sh">年齢・職業ナイショ</div><div class="pg">Single's Inferno</div></div>
+      <div class="hcell"><div class="ico">💔</div><div class="lab">元恋人</div>
+        <div class="sh">誰のXか言えない</div><div class="pg">Exchange / 環乗恋愛</div></div>
+      <div class="hcell"><div class="ico">📵</div><div class="lab">連絡手段</div>
+        <div class="sh">手紙と約束だけ</div><div class="pg">Offline Love</div></div>
+    </div>
+  </section>
+
+  <!-- 3. ポジショニングマップ -->
+  <section>
+    <div class="sec-head"><div class="sec-no" style="background:var(--c5)">3</div><h2>番組ポジショニングマップ</h2></div>
+    <p class="sec-lead">横軸＝「観察・癒やし系 ↔ 競争・脱落系」、縦軸＝「ピュア・まったり ↔ 刺激・ドロドロ」。空いている象限が、まだ狙えるポジション。</p>
+    <div class="map-wrap">
+    <svg class="map" viewBox="0 0 820 600" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif">
+      <!-- 背景象限 -->
+      <rect x="60" y="40" width="350" height="260" fill="#f0fdf4"/>
+      <rect x="410" y="40" width="350" height="260" fill="#fef2f2"/>
+      <rect x="60" y="300" width="350" height="260" fill="#f0f9ff"/>
+      <rect x="410" y="300" width="350" height="260" fill="#fffbeb"/>
+      <!-- 軸線 -->
+      <line x1="410" y1="40" x2="410" y2="560" stroke="#cbd5e1" stroke-width="2"/>
+      <line x1="60" y1="300" x2="760" y2="300" stroke="#cbd5e1" stroke-width="2"/>
+      <!-- 軸ラベル -->
+      <text x="70" y="58" font-size="13" font-weight="700" fill="#16a34a">刺激・ドロドロ ↑</text>
+      <text x="70" y="552" font-size="13" font-weight="700" fill="#0284c7">↓ ピュア・まったり</text>
+      <text x="72" y="320" font-size="13" font-weight="700" fill="#64748b">← 観察・癒やし系</text>
+      <text x="630" y="320" font-size="13" font-weight="700" fill="#64748b">競争・脱落系 →</text>
+
+      <!-- 象限見出し -->
+      <text x="235" y="84" font-size="12" fill="#86efac" text-anchor="middle" font-weight="700">のぞき見ドラマ</text>
+      <text x="585" y="84" font-size="12" fill="#fca5a5" text-anchor="middle" font-weight="700">バトル・修羅場</text>
+      <text x="235" y="540" font-size="12" fill="#7dd3fc" text-anchor="middle" font-weight="700">癒やし・青春</text>
+      <text x="585" y="540" font-size="12" fill="#fcd34d" text-anchor="middle" font-weight="700">ゲーム・実験</text>
+
+      <!-- データ点: g(色) 円+ラベル -->
+      <!-- 左下 観察・ピュア -->
+      <g><circle cx="150" cy="470" r="8" fill="#059669"/><text x="162" y="474" font-size="12.5" fill="#1e293b">テラスハウス</text></g>
+      <g><circle cx="225" cy="430" r="8" fill="#059669"/><text x="237" y="434" font-size="12.5" fill="#1e293b">あいのり</text></g>
+      <g><circle cx="135" cy="405" r="8" fill="#0891b2"/><text x="147" y="409" font-size="12.5" fill="#1e293b">Heart Signal</text></g>
+      <g><circle cx="250" cy="500" r="8" fill="#059669"/><text x="262" y="504" font-size="12.5" fill="#1e293b">今日好き</text></g>
+      <g><circle cx="130" cy="350" r="8" fill="#7c3aed"/><text x="142" y="354" font-size="12.5" fill="#1e293b">Offline Love</text></g>
+      <!-- 中央〜左上 -->
+      <g><circle cx="330" cy="150" r="8" fill="#ea580c"/><text x="342" y="154" font-size="12.5" fill="#1e293b">Naked Attraction</text></g>
+      <g><circle cx="360" cy="230" r="8" fill="#db2777"/><text x="250" y="234" font-size="12.5" fill="#1e293b" text-anchor="end">オオカミくん</text></g>
+      <g><circle cx="395" cy="185" r="8" fill="#db2777"/><text x="285" y="189" font-size="12.5" fill="#1e293b" text-anchor="end">REA(L)OVE</text></g>
+      <!-- 中央 実験 -->
+      <g><circle cx="455" cy="255" r="8" fill="#7c3aed"/><text x="467" y="259" font-size="12.5" fill="#1e293b">Love Is Blind</text></g>
+      <g><circle cx="545" cy="205" r="8" fill="#7c3aed"/><text x="557" y="209" font-size="12.5" fill="#1e293b">Single's Inferno</text></g>
+      <g><circle cx="470" cy="135" r="8" fill="#ea580c"/><text x="482" y="139" font-size="12.5" fill="#1e293b">Too Hot to Handle</text></g>
+      <g><circle cx="560" cy="375" r="8" fill="#2563eb"/><text x="572" y="379" font-size="12.5" fill="#1e293b">Are You the One?</text></g>
+      <g><circle cx="600" cy="430" r="8" fill="#2563eb"/><text x="612" y="434" font-size="12.5" fill="#1e293b">結婚相手は他人(MAFS)</text></g>
+      <!-- 右上 競争・ドロドロ -->
+      <g><circle cx="690" cy="150" r="8" fill="#e11d48"/><text x="678" y="154" font-size="12.5" fill="#1e293b" text-anchor="end">Love Island</text></g>
+      <g><circle cx="705" cy="110" r="8" fill="#e11d48"/><text x="693" y="114" font-size="12.5" fill="#1e293b" text-anchor="end">Temptation Island</text></g>
+      <g><circle cx="660" cy="255" r="8" fill="#d97706"/><text x="648" y="259" font-size="12.5" fill="#1e293b" text-anchor="end">The Bachelor</text></g>
+      <g><circle cx="640" cy="320" r="8" fill="#e11d48"/><text x="628" y="324" font-size="12.5" fill="#1e293b" text-anchor="end">Exchange/環乗恋愛</text></g>
+    </svg>
+    </div>
+    <div class="legend">
+      <span><i style="background:var(--c1)"></i>①隠す</span>
+      <span><i style="background:var(--c2)"></i>②忠誠心</span>
+      <span><i style="background:var(--c3)"></i>③禁止と報酬</span>
+      <span><i style="background:var(--c4)"></i>④推理</span>
+      <span><i style="background:var(--c5)"></i>⑤観察型</span>
+      <span><i style="background:var(--c6)"></i>⑥パネル</span>
+      <span><i style="background:var(--c7)"></i>⑦舞台</span>
+      <span><i style="background:var(--c8)"></i>⑧秘密</span>
+    </div>
+  </section>
+
+  <!-- 4. 年表 -->
+  <section>
+    <div class="sec-head"><div class="sec-no" style="background:var(--c9)">4</div><h2>進化の年表 ― デート番組60年</h2></div>
+    <p class="sec-lead">「壁越しの質問」から始まり、テレビ局の競争番組を経て、2020年以降はNetflix×韓国が世界化を牽引しました。</p>
+    <div class="era">― 第1世代：地上波・スタジオ型 ―</div>
+    <div class="timeline">
+      <div class="titem"><div class="tyear">1965</div><div class="tbody"><b>The Dating Game</b> <span class="flag">🇺🇸 米</span><span class="note">壁越しに3人へ質問して1人を選ぶ。デート番組の元祖。</span></div></div>
+      <div class="titem"><div class="tyear">1985</div><div class="tbody"><b>Blind Date</b> <span class="flag">🇬🇧 英</span><span class="note">壁越し3択の国民的番組。</span></div></div>
+      <div class="titem"><div class="tyear">1999</div><div class="tbody"><b>あいのり</b> <span class="flag">🇯🇵 日</span><span class="note">ピンクのバンで海外を旅する。告白成功なら2人で帰国。</span></div></div>
+    </div>
+    <div class="era">― 第2世代：競争・脱落フォーマットの確立 ―</div>
+    <div class="timeline">
+      <div class="titem"><div class="tyear">2001</div><div class="tbody"><b>Temptation Island</b> <span class="flag">🇺🇸 米</span><span class="note">カップルを誘惑者の島で試す。</span></div></div>
+      <div class="titem"><div class="tyear">2002</div><div class="tbody"><b>The Bachelor</b> <span class="flag">🇺🇸 米</span><span class="note">バラのセレモニーで脱落。世界中の「バチェラー」の本家。</span></div></div>
+      <div class="titem"><div class="tyear">2010</div><div class="tbody"><b>非诚勿扰 (If You Are the One)</b> <span class="flag">🇨🇳 中</span><span class="note">女性24人がライトで男性を選別。アジア最大級のヒット。</span></div></div>
+    </div>
+    <div class="era">― 第3世代：観察型＆配信プラットフォーム ―</div>
+    <div class="timeline">
+      <div class="titem"><div class="tyear">2012</div><div class="tbody"><b>テラスハウス</b> <span class="flag">🇯🇵 日</span><span class="note">脱落なしの観察型＋スタジオ実況。</span></div></div>
+      <div class="titem"><div class="tyear">2014</div><div class="tbody"><b>Are You the One? / MAFS</b> <span class="flag">🇺🇸 米</span><span class="note">運命のペア推理／初対面で結婚。</span></div></div>
+      <div class="titem"><div class="tyear">2015</div><div class="tbody"><b>Love Island</b>（現行版） <span class="flag">🇬🇧 英</span><span class="note">別荘＋再カップリング＋視聴者投票。流行語を量産。</span></div></div>
+      <div class="titem"><div class="tyear">2017</div><div class="tbody"><b>Heart Signal / 今日好き / オオカミくん</b> <span class="flag">🇰🇷🇯🇵</span><span class="note">同居×推理、青春旅、裏切り者ゲームが各国で開花。</span></div></div>
+    </div>
+    <div class="era">― 第4世代：Netflix×韓国による世界化 ―</div>
+    <div class="timeline">
+      <div class="titem"><div class="tyear">2020</div><div class="tbody"><b>Love Is Blind / Too Hot to Handle</b> <span class="flag">🌍 Netflix</span><span class="note">「隠す」「禁止と報酬」で社会現象に。</span></div></div>
+      <div class="titem"><div class="tyear">2021</div><div class="tbody"><b>Single's Inferno / Exchange</b> <span class="flag">🇰🇷 韓</span><span class="note">韓国リアリティが世界トップ10入り。</span></div></div>
+      <div class="titem"><div class="tyear">2025</div><div class="tbody"><b>Offline Love</b> <span class="flag">🇯🇵 日</span><span class="note">スマホ全没収で完全オフライン。「制限」の最新形。</span></div></div>
+    </div>
+  </section>
+
+  <!-- 5. 国別 -->
+  <section>
+    <div class="sec-head"><div class="sec-no" style="background:var(--c4)">5</div><h2>国・地域別 代表番組カタログ</h2></div>
+    <p class="sec-lead"><span class="chk">◎</span>＝今回のリサーチで裏取り済み。年・配信元は概要です。</p>
+    <div class="countries">
+      <div class="cc"><div class="ch"><span class="fl">🇺🇸</span>アメリカ</div><ul>
+        <li><b>The Bachelor</b><span>バラで脱落。本家</span></li>
+        <li><b>Love Is Blind</b> <span class="chk">◎</span><span>顔を見ず婚約</span></li>
+        <li><b>Too Hot to Handle</b> <span class="chk">◎</span><span>接触禁止＆罰金</span></li>
+        <li><b>Are You the One?</b> <span class="chk">◎</span><span>運命のペア推理</span></li>
+        <li><b>The Ultimatum</b><span>結婚の最後通牒</span></li>
+        <li><b>Perfect Match</b><span>出演者オールスター</span></li>
+        <li><b>FBOY Island</b><span>遊び人を見抜く</span></li>
+      </ul></div>
+      <div class="cc"><div class="ch"><span class="fl">🇬🇧</span>イギリス</div><ul>
+        <li><b>Love Island</b> <span class="chk">◎</span><span>別荘＋再カップリング</span></li>
+        <li><b>Take Me Out</b><span>30人がライトで選別</span></li>
+        <li><b>Naked Attraction</b><span>全裸で体から選ぶ</span></li>
+        <li><b>First Dates</b><span>初デートを定点観察</span></li>
+        <li><b>I Kissed a Boy/Girl</b><span>英初のLGBTQ+</span></li>
+      </ul></div>
+      <div class="cc"><div class="ch"><span class="fl">🇰🇷</span>韓国</div><ul>
+        <li><b>Single's Inferno</b> <span class="chk">◎</span><span>肩書きを隠す無人島</span></li>
+        <li><b>Exchange/環乗恋愛</b> <span class="chk">◎</span><span>元恋人を隠す</span></li>
+        <li><b>Heart Signal</b><span>同居×スタジオ推理</span></li>
+        <li><b>I Am Solo</b><span>結婚本気の一般人・仮名</span></li>
+        <li><b>Love After Divorce</b><span>バツイチ限定</span></li>
+        <li><b>His Man</b><span>男性同士の恋愛</span></li>
+      </ul></div>
+      <div class="cc"><div class="ch"><span class="fl">🇯🇵</span>日本</div><ul>
+        <li><b>あいのり</b> <span class="chk">◎</span><span>バンで海外を旅</span></li>
+        <li><b>テラスハウス</b> <span class="chk">◎</span><span>観察型＋実況</span></li>
+        <li><b>REA(L)OVE</b> <span class="chk">◎</span><span>暗い秘密の暴露</span></li>
+        <li><b>Offline Love</b> <span class="chk">◎</span><span>スマホ没収</span></li>
+        <li><b>今日、好きになりました</b><span>10代の青春旅</span></li>
+        <li><b>オオカミくんには騙されない</b><span>偽の恋が紛れる</span></li>
+        <li><b>バチェラー・ジャパン</b><span>本家の日本版</span></li>
+      </ul></div>
+      <div class="cc"><div class="ch"><span class="fl">🇨🇳🇹🇼</span>中国・台湾</div><ul>
+        <li><b>非诚勿扰(If You Are the One)</b><span>ライトで選別</span></li>
+        <li><b>心动的信号</b><span>Heart Signal中国版</span></li>
+        <li><b>怦然心动20岁</b><span>20歳前後の初恋</span></li>
+        <li><b>Be Loved in House</b><span>台湾初のLGBTQ+</span></li>
+      </ul></div>
+      <div class="cc"><div class="ch"><span class="fl">🇪🇺</span>ヨーロッパ</div><ul>
+        <li><b>La Isla de las Tentaciones</b><span>🇪🇸 誘惑の島・大ヒット</span></li>
+        <li><b>Prince Charming</b><span>🇩🇪 男性版バチェラー</span></li>
+        <li><b>Adam Seeks Eve</b><span>🇳🇱 無人島で全裸</span></li>
+        <li><b>Mariés au 1er regard</b><span>🇫🇷 初対面で結婚</span></li>
+        <li><b>Uomini e Donne</b><span>🇮🇹 長寿お見合い</span></li>
+      </ul></div>
+      <div class="cc"><div class="ch"><span class="fl">🇺🇦</span>東欧</div><ul>
+        <li><b>ウクライナ版Bachelor</b><span>退役軍人が主役・戦時下</span></li>
+        <li><b>Dom-2 (House-2)</b><span>🇷🇺 愛の家を建てる超長寿</span></li>
+      </ul></div>
+      <div class="cc"><div class="ch"><span class="fl">🌎</span>ラテンアメリカ</div><ul>
+        <li><b>De Férias com o Ex</b><span>🇧🇷 元恋人がビーチ乱入</span></li>
+        <li><b>12 Corazones</b><span>星座占いベース</span></li>
+        <li><b>Enamorándonos</b><span>ラテン系スタジオ出会い</span></li>
+      </ul></div>
+      <div class="cc"><div class="ch"><span class="fl">🇦🇺</span>オセアニア</div><ul>
+        <li><b>MAFS Australia</b><span>世界一成功した初対面結婚</span></li>
+        <li><b>Farmer Wants a Wife</b><span>農場主の恋・各国展開</span></li>
+      </ul></div>
+    </div>
+  </section>
+
+  <!-- 6. 方程式 -->
+  <section>
+    <div class="sec-head"><div class="sec-no" style="background:var(--c8)">6</div><h2>新企画の「ウケる方程式」</h2></div>
+    <p class="sec-lead">ヒット作はこの3要素の掛け算でできています。まだ空いている組み合わせを探すのが企画の近道。</p>
+    <div class="eq">
+      <div class="eqbox" style="background:linear-gradient(140deg,#7c3aed,#a855f7)">
+        <h4>① 制限</h4><p>隠す・禁じる・奪う。<br>本性とドラマを引き出す装置</p></div>
+      <div class="eqop">×</div>
+      <div class="eqbox" style="background:linear-gradient(140deg,#e11d48,#f43f5e)">
+        <h4>② ツイスト</h4><p>カップルを揺さぶる仕掛け。<br>刺客・オオカミ・秘密の暴露</p></div>
+      <div class="eqop">×</div>
+      <div class="eqbox" style="background:linear-gradient(140deg,#d97706,#f59e0b)">
+        <h4>③ 舞台</h4><p>設定で世界観を作る。<br>無人島・海外旅・戦時下・農場</p></div>
+    </div>
+  </section>
+
+  <footer>
+    <div>
+      <span class="pill">◎ 11番組＝公式・Wikipedia・報道を3エージェントで満場一致検証</span>
+      <span class="pill">無印＝広く知られた定番フォーマットを補完</span>
+    </div>
+    <div style="margin-top:8px">出典例：Netflix Tudum／フジテレビ公式／ITV公式／Foreign Policy／The Ringer／Wikipedia ほか<br>
+    ※ 放送年・配信元・シーズン数は2024〜2025年時点。中国・台湾・ラテンアメリカは固有番組の裏取りが弱く、知識ベースで補完しています。</div>
+  </footer>
+
+</div>
+</body>
+</html>
